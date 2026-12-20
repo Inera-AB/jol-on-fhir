@@ -1,0 +1,14 @@
+{
+  "mode" : "milestone",
+  "status" : "trial-use",
+  "sequence" : "STU 1",
+  "desc" : "Första version med Fasta kontakter (CareTeam), flyttad från CareTeam-IG:n.",
+  "first" : true,
+  "title" : "JoL-on-FHIR",
+  "category" : "Clinical Domain",
+  "introduction" : "Kliniska profiler i FHIR R5 med mappning mot informationsmodellen.",
+  "ci-build" : "https://inera-ab.github.io/jol-on-fhir",
+  "registry-description" : "Kliniska profiler i FHIR R5 med mappning mot informationsmodellen.",
+  "registry-country" : "se",
+  "registry-authority" : "Inera"
+}

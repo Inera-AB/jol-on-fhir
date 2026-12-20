@@ -1,0 +1,46 @@
+id: inera.fhir.jol-on-fhir
+canonical: https://fhir.inera.se/ig/jol-on-fhir
+name: JolOnFhir
+title: "JoL-on-FHIR"
+description: "Kliniska profiler i FHIR R5 med mappning mot informationsmodellen. Första informationsmängd är Fasta kontakter (CareTeam)."
+status: draft
+version: 0.1.0
+fhirVersion: 5.0.0
+copyrightYear: 2024+
+releaseLabel: ci-build
+license: CC0-1.0
+
+publisher:
+  name: Inera AB
+  url: https://www.inera.se
+
+jurisdiction: urn:iso:std:iso:3166#SE "Sweden"
+
+dependencies:
+  inera.fhir.inera-core: 0.1.0
+
+parameters:
+  show-inherited-invariants: false
+  usage-stats-opt-out: true
+  i18n-default-lang: sv
+  special-url: https://terminologitjansten.inera.se/inera-kodverksforvaltning/kodverk/kv_typ_av_fast_kontakt
+
+pages:
+  index.md:
+    title: Hem
+  introduction.md:
+    title: Inledning
+  fasta-kontakter.md:
+    title: Fasta kontakter
+  information-basis.md:
+    title: Informationsunderlag
+  mappings.md:
+    title: Mappning mot informationsmodellen
+  information-rules.md:
+    title: Regler för informationen
+  about.md:
+    title: Om
+  downloads.md:
+    title: Nedladdningar
+  version-history.md:
+    title: Versionshistorik
