@@ -1,5 +1,5 @@
 Instance: ExampleManagingTeam
-InstanceOf: RIVManagingTeam
+InstanceOf: IneraManagingTeam
 Title: "Exempelteam"
 Description: "Team som den fasta vårdkontakten ingår i och som används för kontakt."
 Usage: #example

@@ -6,9 +6,9 @@
 // mellan en invånare och en namngiven vård- eller omsorgspersonal med
 // samordnande funktion.
 
-Profile:        RIVCareManager
+Profile:        IneraCareManager
 Parent:         CareTeam
-Id:             riv-care-manager-careteam
+Id:             inera-care-manager
 Title:          "Fast kontakt"
 Description:    "Profil som beskriver relationen Fast kontakt som kan finnas mellan en invånare och namngiven vård- och omsorgspersonal i svensk vård och omsorg. En fast kontakt är en namngiven vård- eller omsorgspersonal som tilldelats en samordnande roll för en vård- och/eller omsorgstagare i syfte att skapa trygghet och kontinuitet."
 
@@ -64,7 +64,7 @@ Description:    "Profil som beskriver relationen Fast kontakt som kan finnas mel
 * participant ^short = "Fast kontakt"
 * participant ^definition = "Den namngivna vård- eller omsorgspersonal som har rollen som fast kontakt, tillsammans med typen av fast kontakt. Exakt en deltagare anges."
 
-* participant.extension contains RIVContactViaTeamExtension named contactViaTeam 0..1
+* participant.extension contains IneraContactViaTeamExtension named contactViaTeam 0..1
 * participant.extension[contactViaTeam] MS
 * participant.extension[contactViaTeam] ^short = "Team som den fasta kontakten nås via"
 * participant.extension[contactViaTeam] ^definition = "Anger det team som den fasta kontakten kan nås via, när kontaktvägen inte kan anges direkt på den fasta kontakten. Kontaktvägarna hämtas då från teamets telecom."
@@ -95,7 +95,7 @@ Description:    "Profil som beskriver relationen Fast kontakt som kan finnas mel
 * telecom 0..* MS
 * telecom.system MS
 * telecom.value MS
-* telecom.extension contains RIVContactPointAvailabilityExtension named availability 0..1 MS
+* telecom.extension contains IneraContactPointAvailabilityExtension named availability 0..1 MS
 * telecom ^definition = "Kontaktväg som invånaren använder för att nå den fasta kontakten, till exempel ett telefonnummer eller en webbadress. Kontaktvägen anges här även när den går till ett team, till exempel ett gemensamt telefonnummer."
 * telecom ^comment = "Bara när kontaktvägen inte kan anges här anges den på teamet, och den fasta kontakten kopplas till teamet med participant.extension[contactViaTeam]."
 * insert SvenskaKontaktvagsbeskrivningar

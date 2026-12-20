@@ -14,8 +14,8 @@ Informationsmängden omfattar:
 
 | Profil | Bygger på | Beskriver |
 |---|---|---|
-| [Fast kontakt](StructureDefinition-riv-care-manager-careteam.html) | CareTeam | Relationen mellan en invånare och en namngiven personal med samordnande funktion |
-| [Team](StructureDefinition-riv-managing-team-careteam.html) | CareTeam | Ett vård- eller omsorgsteam, som också kan vara kontaktväg för en fast kontakt |
+| [Fast kontakt](StructureDefinition-inera-care-manager.html) | CareTeam | Relationen mellan en invånare och en namngiven personal med samordnande funktion |
+| [Team](StructureDefinition-inera-managing-team.html) | CareTeam | Ett vård- eller omsorgsteam, som också kan vara kontaktväg för en fast kontakt |
 
 Invånare, personal och organisationer uttrycks med profilerna i [Inera Core](https://fhir.inera.se/ig/inera-core).
 

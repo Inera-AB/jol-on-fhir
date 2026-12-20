@@ -1,4 +1,4 @@
-Extension: RIVContactPointAvailabilityExtension
+Extension: IneraContactPointAvailabilityExtension
 Id: contact-point-availability
 Title: "Tillgänglighet för kontaktväg"
 Description: "Anger när en kontaktväg är tillgänglig."
@@ -35,6 +35,6 @@ Context: CareTeam.telecom
 * valueAvailability.availableTime.availableEndTime ^definition = "Tidpunkt då tillgängligheten upphör."
 * valueAvailability.availableTime.availableEndTime ^comment = "Saknas sluttid gäller tillgängligheten till dagens slut."
 
-* valueAvailability.availableTime.extension contains RIVAvailableTimePeriodExtension named period 0..1 MS
+* valueAvailability.availableTime.extension contains IneraAvailableTimePeriodExtension named period 0..1 MS
 * valueAvailability.availableTime.extension[period] ^short = "Period"
 * valueAvailability.availableTime.extension[period] ^definition = "Datumperiod under vilken veckodagarna och tiderna gäller. Saknas perioden gäller tiderna tills vidare."

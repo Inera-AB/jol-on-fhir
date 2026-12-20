@@ -1,4 +1,4 @@
-Extension: RIVAvailableTimePeriodExtension
+Extension: IneraAvailableTimePeriodExtension
 Id: available-time-period
 Title: "Period för tillgänglig tid"
 Description: "Anger under vilken datumperiod de angivna veckodagarna och tiderna gäller."

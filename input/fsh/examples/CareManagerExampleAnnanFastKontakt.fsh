@@ -1,5 +1,5 @@
 Instance:    ExampleCareManagerAnnanFastKontakt
-InstanceOf:  RIVCareManager
+InstanceOf:  IneraCareManager
 Title:       "Fast kontakt med typ i klartext"
 Description: "Exempel på en fast kontakt vars typ inte finns i kodverket och därför anges i klartext."
 Usage:       #example

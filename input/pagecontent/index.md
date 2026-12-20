@@ -8,7 +8,7 @@ JoL-on-FHIR är Ineras kliniska domän-IG. Den beskriver klinisk information med
 
 | Informationsmängd | Profiler | Status |
 |---|---|---|
-| [Fasta kontakter](fasta-kontakter.html) | [Fast kontakt](StructureDefinition-riv-care-manager-careteam.html), [Team](StructureDefinition-riv-managing-team-careteam.html) | Utkast |
+| [Fasta kontakter](fasta-kontakter.html) | [Fast kontakt](StructureDefinition-inera-care-manager.html), [Team](StructureDefinition-inera-managing-team.html) | Utkast |
 
 Fler informationsmängder, till exempel Condition och Observation, läggs till efter hand.
 

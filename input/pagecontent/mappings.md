@@ -14,9 +14,9 @@ JoL-on-FHIR realiserar de delar av informationsmodellen som behövs för att til
 - team som den fasta kontakten tillhör eller kan nås genom
 - vård- och omsorgsgivare och de enheter där uppdraget som fast kontakt finns, med besöksadress
 
-Den centrala informationsmängden **Fast kontakt** realiseras genom profilen [Fast kontakt](StructureDefinition-riv-care-manager-careteam.html) (`RIVCareManager`).
+Den centrala informationsmängden **Fast kontakt** realiseras genom profilen [Fast kontakt](StructureDefinition-inera-care-manager.html) (`IneraCareManager`).
 
-Information om ett team realiseras genom profilen [Team](StructureDefinition-riv-managing-team-careteam.html) (`RIVManagingTeam`).
+Information om ett team realiseras genom profilen [Team](StructureDefinition-inera-managing-team.html) (`IneraManagingTeam`).
 
 Information om invånare, personal och organisationer realiseras genom referenser till profilerna för `Patient`, `PractitionerRole`, `Practitioner` och `Organization` i [Inera Core](https://fhir.inera.se/ig/inera-core).
 
@@ -28,7 +28,7 @@ Informationsmodellen beskriver **Fast kontakt** som en relation mellan en invån
 
 I denna IG realiseras relationen med FHIR-resursen `CareTeam`. Resursen har valts eftersom den kan uttrycka både invånaren (`CareTeam.subject`) och personalens roll i relationen (`CareTeam.participant.role`). `PractitionerRole`, som annars ligger nära begreppet, beskriver personalens roll i en organisation men saknar koppling till en invånare.
 
-En fast kontakt är alltså inte ett team i egentlig mening. Profilen `RIVCareManager` begränsar resursen så att den representerar en fast kontakt och inte ett generellt vård- eller omsorgsteam. Varje resurs beskriver en fast kontakt. En invånare med flera fasta kontakter har därför flera resurser.
+En fast kontakt är alltså inte ett team i egentlig mening. Profilen `IneraCareManager` begränsar resursen så att den representerar en fast kontakt och inte ett generellt vård- eller omsorgsteam. Varje resurs beskriver en fast kontakt. En invånare med flera fasta kontakter har därför flera resurser.
 
 `CareTeam.category` är fixerad till kategorin `fast-kontakt`. Typen av fast kontakt, exempelvis fast vårdkontakt eller fast omsorgskontakt, uttrycks separat med `CareTeam.participant.role`.
 
@@ -58,7 +58,7 @@ Informationsmodellen beskriver flera organisationer kopplade till den fasta kont
 
 Informationsmodellen anger `Fast kontakt.startdatum` som obligatoriskt. I källsystemen finns dock inte alltid information om när den fasta kontakten började gälla.
 
-`CareTeam.period.start` har därför kardinaliteten `0..1` i `RIVCareManager`. Tjänstekontraktet GetCareManagers har justerats på samma sätt.
+`CareTeam.period.start` har därför kardinaliteten `0..1` i `IneraCareManager`. Tjänstekontraktet GetCareManagers har justerats på samma sätt.
 
 En producent SKA tillhandahålla startdatum när uppgiften finns tillgänglig, men avsaknad av startdatum ska inte hindra att information om den fasta kontakten kan tillhandahållas.
 
@@ -66,13 +66,13 @@ En producent SKA tillhandahålla startdatum när uppgiften finns tillgänglig, m
 
 Informationsmodellen beskriver team som det team som den fasta kontakten tillhör.
 
-Kontaktvägen BÖR anges direkt på den fasta kontakten (`CareTeam.telecom`), även när den går till ett team, till exempel ett gemensamt telefonnummer. Bara när det inte är möjligt anges kontaktvägen på teamet, och den fasta kontakten kopplas till teamet med extensionen [Kontakt via team](StructureDefinition-contact-via-team.html) (`contactViaTeam`) på `CareTeam.participant`. Extensionen refererar till ett `RIVManagingTeam`, och kontaktuppgifterna hämtas då från teamets `telecom`.
+Kontaktvägen BÖR anges direkt på den fasta kontakten (`CareTeam.telecom`), även när den går till ett team, till exempel ett gemensamt telefonnummer. Bara när det inte är möjligt anges kontaktvägen på teamet, och den fasta kontakten kopplas till teamet med extensionen [Kontakt via team](StructureDefinition-contact-via-team.html) (`contactViaTeam`) på `CareTeam.participant`. Extensionen refererar till ett `IneraManagingTeam`, och kontaktuppgifterna hämtas då från teamets `telecom`.
 
 #### Team representeras som en separat CareTeam
 
-Informationsmodellens `Team` representeras med en separat `CareTeam`-resurs genom profilen `RIVManagingTeam`.
+Informationsmodellens `Team` representeras med en separat `CareTeam`-resurs genom profilen `IneraManagingTeam`.
 
-För att skilja denna resurs från `RIVCareManager` är `CareTeam.category` fixerad till kategorin `team`.
+För att skilja denna resurs från `IneraCareManager` är `CareTeam.category` fixerad till kategorin `team`.
 
 Teamet kan vara kopplat till en specifik invånare genom `CareTeam.subject`, men kopplingen är valfri eftersom ett team även kan existera oberoende av en viss invånare.
 
@@ -80,7 +80,7 @@ Deltagare i teamet kan anges med `CareTeam.participant.member`. En deltagare kan
 
 #### Kontaktväg
 
-Informationsmodellens `Kontaktväg` realiseras med `CareTeam.telecom` i både `RIVCareManager` och `RIVManagingTeam`, och med `Organization.contact.telecom` för organisationer.
+Informationsmodellens `Kontaktväg` realiseras med `CareTeam.telecom` i både `IneraCareManager` och `IneraManagingTeam`, och med `Organization.contact.telecom` för organisationer.
 
 FHIR:s `ContactPoint.system` används för att ange kommunikationskanal, exempelvis `phone`, `email` eller `url`.
 
@@ -114,7 +114,7 @@ Kardinaliteterna för informationsmodellen och FHIR-profilen redovisas separat n
 
 ### Mappningstabeller
 
-#### Fast kontakt → RIVCareManager
+#### Fast kontakt → IneraCareManager
 
 | Modellelement | Kard. IM | FHIR-profilelement | Kard. FHIR | Notering |
 |---|---:|---|---:|---|
@@ -124,14 +124,14 @@ Kardinaliteterna för informationsmodellen och FHIR-profilen redovisas separat n
 | Fast kontakt.startdatum | 1 | `CareTeam.period.start` | 0..1 | Startdatum finns inte alltid dokumenterat i källsystemen och är därför frivilligt i FHIR-profilen. |
 | Fast kontakt.slutdatum | 0..1 | `CareTeam.period.end` | 0..1 | Datum då den fasta kontakten upphör att gälla. |
 | Personal | — | `CareTeam.participant.member` | 1..1 | Referens till `PractitionerRole` som representerar den namngivna vård- eller omsorgspersonalen i den aktuella rollen. |
-| Team | — | `CareTeam.participant.extension[contactViaTeam]` | 0..1 | Referens till `RIVManagingTeam` när kontaktvägen inte kan anges direkt på den fasta kontakten. |
+| Team | — | `CareTeam.participant.extension[contactViaTeam]` | 0..1 | Referens till `IneraManagingTeam` när kontaktvägen inte kan anges direkt på den fasta kontakten. |
 | Kontaktväg.kontaktvägstyp | 1 | `CareTeam.telecom.system` | 0..1 | Anger kommunikationskanal enligt FHIR `ContactPoint.system`. Informationsmodellens mer detaljerade typer av telefonnummer realiseras inte. |
 | Kontaktväg.värde | 0..1 | `CareTeam.telecom.value` | 0..1 | Telefonnummer, e-postadress, URL eller motsvarande. |
 | Kontakttid.veckodag | 0..1 | `CareTeam.telecom.extension[availability].valueAvailability.availableTime.daysOfWeek` | 0..* | Flera veckodagar kan anges för samma tider. Saknas veckodag gäller tiderna alla dagar. |
 | Kontakttid.starttid | 1 | `CareTeam.telecom.extension[availability].valueAvailability.availableTime.availableStartTime` | 0..1 | Frivillig i FHIR. Saknas starttid gäller tillgängligheten från dagens början. |
 | Kontakttid.sluttid | 1 | `CareTeam.telecom.extension[availability].valueAvailability.availableTime.availableEndTime` | 0..1 | Frivillig i FHIR. Saknas sluttid gäller tillgängligheten till dagens slut. |
 
-#### Team → RIVManagingTeam
+#### Team → IneraManagingTeam
 
 | Modellelement | Kard. IM | FHIR-profilelement | Kard. FHIR | Notering |
 |---|---:|---|---:|---|
@@ -159,7 +159,7 @@ Kardinaliteter markerade med `—` preciseras av respektive refererad profil ell
 | Personal.namn | 1 | `Practitioner.name` | 0..* | Fullständigt namn i `HumanName.text`, eller uppdelat i `given` och `family` om källsystemet har namnet uppdelat. |
 | Personal.befattning | 0..1 | `PractitionerRole.code` | 0..* | Kod enligt KV Befattning (`urn:oid:1.2.752.129.2.2.1.4`). |
 
-`RIVManagingTeam` tillåter även en direkt referens till `Practitioner` för en teamdeltagare.
+`IneraManagingTeam` tillåter även en direkt referens till `Practitioner` för en teamdeltagare.
 
 #### Organisationer → Organization
 
@@ -183,11 +183,11 @@ Vissa element behövs i FHIR-realiseringen men har ingen direkt motsvarighet som
 
 | FHIR-element | Användning |
 |---|---|
-| `CareTeam.category` | Skiljer en `RIVCareManager` från ett `RIVManagingTeam` genom de fixerade kategorierna `fast-kontakt` respektive `team`. |
+| `CareTeam.category` | Skiljer en `IneraCareManager` från ett `IneraManagingTeam` genom de fixerade kategorierna `fast-kontakt` respektive `team`. |
 | `CareTeam.status` | Användningen är inte fastställd i denna version. Giltighetstiden uttrycks med `period`. |
-| `RIVCareManager.identifier` | Identifierare som källsystemet använder för relationen fast kontakt. |
-| `RIVManagingTeam.period` | Kan beskriva under vilken period teamet är relevant i det aktuella sammanhanget. |
-| `RIVManagingTeam.participant` | Möjliggör representation av de aktörer som ingår i teamet. |
+| `IneraCareManager.identifier` | Identifierare som källsystemet använder för relationen fast kontakt. |
+| `IneraManagingTeam.period` | Kan beskriva under vilken period teamet är relevant i det aktuella sammanhanget. |
+| `IneraManagingTeam.participant` | Möjliggör representation av de aktörer som ingår i teamet. |
 | `availableTime.extension[period]` | Anger under vilken datumperiod veckodagar och tider gäller, till exempel sommartider. Perioden finns inte i informationsmodellen men behövs eftersom källsystemen har tider som gäller under begränsade perioder. Tider med period har företräde framför tider utan period. |
 
 ### Omappade element

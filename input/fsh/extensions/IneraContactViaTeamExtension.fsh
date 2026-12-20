@@ -1,4 +1,4 @@
-Extension: RIVContactViaTeamExtension
+Extension: IneraContactViaTeamExtension
 Id: contact-via-team
 Title: "Kontakt via team"
 Description: "Anger ett team som en fast kontakt kan nås via."
@@ -6,4 +6,4 @@ Description: "Anger ett team som en fast kontakt kan nås via."
 * ^context.type = #element
 * ^context.expression = "CareTeam.participant"
 
-* value[x] only Reference(RIVManagingTeam)
+* value[x] only Reference(IneraManagingTeam)

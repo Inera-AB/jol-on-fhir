@@ -1,9 +1,9 @@
 Mapping:  InformationsmodellFastKontakt
 Id:       informationsmodell
 Title:    "Informationsmodell - Fast kontakt"
-Source:   RIVCareManager
+Source:   IneraCareManager
 Target:   "urn:inera:informationsmodell:fasta-kontakter"
-Description: "Mappning mellan informationsmodellen för fasta kontakter och FHIR-profilen RIVCareManager."
+Description: "Mappning mellan informationsmodellen för fasta kontakter och FHIR-profilen IneraCareManager."
 
 * subject -> "Person.person-id" "Invånaren som den fasta kontakten gäller för. Själva person-id:t finns på den refererade Patient-resursen, i Patient.identifier."
 

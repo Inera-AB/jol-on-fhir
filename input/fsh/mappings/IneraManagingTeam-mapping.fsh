@@ -1,9 +1,9 @@
 Mapping:  InformationsmodellTeam
 Id:       informationsmodell
 Title:    "Informationsmodell - Team"
-Source:   RIVManagingTeam
+Source:   IneraManagingTeam
 Target:   "urn:inera:informationsmodell:fasta-kontakter"
-Description: "Mappning mellan informationsmodellen för fasta kontakter och FHIR-profilen RIVManagingTeam."
+Description: "Mappning mellan informationsmodellen för fasta kontakter och FHIR-profilen IneraManagingTeam."
 
 * identifier -> "Team.id" "Identifierare för teamet."
 

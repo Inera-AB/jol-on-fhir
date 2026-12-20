@@ -1,5 +1,5 @@
 Instance: ExampleCareManager
-InstanceOf: RIVCareManager
+InstanceOf: IneraCareManager
 Title: "Exempel fast kontakt"
 Description: "Fast vårdkontakt för patient, där kontakt sker via ett team."
 Usage: #example
