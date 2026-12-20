@@ -19,7 +19,8 @@ Description:    "Profil som beskriver relationen Fast kontakt som kan finnas mel
 * . ^short = "Fast kontakt"
 * . ^definition = "Relationen mellan en invånare och en namngiven vård- eller omsorgspersonal som tilldelats en samordnande roll för invånaren i syfte att skapa trygghet och kontinuitet. Varje resurs beskriver en fast kontakt. En invånare med flera fasta kontakter har därför flera resurser."
 
-* identifier ^short = "Identifierare för relationen"
+* identifier MS
+* identifier ^short = "Uppgiftens id"
 * identifier ^definition = "Identifierare som källsystemet använder för relationen fast kontakt. Ingår inte i informationsmodellen."
 
 * status ^short = "Status för relationen fast kontakt"
