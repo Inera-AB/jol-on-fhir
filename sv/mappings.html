@@ -1,0 +1,764 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="sv" xmlns="http://www.w3.org/1999/xhtml" lang="sv" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Mappning mot informationsmodellen - JoL-on-FHIR v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<link href="assets/css/inera.css" rel="stylesheet"/>
+<link rel="icon" type="image/png" href="assets/images/inera-thumbnail.png"/>
+<link rel="shortcut icon" href="assets/images/inera-thumbnail.png"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"5"}
+    h3,h4,h5,h6{--heading-prefix:"5"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <div id="inera-nav">
+  <a id="inera-logo" data-no-external="true" href="https://www.inera.se">
+    <img height="50" alt="Inera" src="assets/images/inera-logo-header.svg"/>
+  </a>
+</div>
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">JoL-on-FHIR</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Sweden flagga" src="../assets/images/swe.svg" height="16" title="Sweden"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R5/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <ul class="nav navbar-nav">
+  <li><a href="index.html">Hem</a></li>
+  <li><a href="introduction.html">Inledning</a></li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Fasta kontakter<b class="caret"> </b></a>
+    <ul class="dropdown-menu">
+      <li><a href="fasta-kontakter.html">Översikt</a></li>
+      <li><a href="information-basis.html">Informationsunderlag</a></li>
+      <li><a href="mappings.html">Mappning mot informationsmodellen</a></li>
+      <li><a href="information-rules.html">Regler för informationen</a></li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Om<b class="caret"> </b></a>
+    <ul class="dropdown-menu">
+      <li><a href="about.html">Styrning och förvaltning</a></li>
+      <li><a href="downloads.html">Nedladdningar</a></li>
+      <li><a href="version-history.html">Versionshistorik</a></li>
+    </ul>
+  </li>
+  <li><a href="artifacts.html">Artefakter</a></li>
+  <li><a href="https://fhir.inera.se/" target="_blank" rel="noopener">FHIR på Inera <span aria-hidden="true">&#8599;</span></a></li>
+</ul>
+
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Mappning mot informationsmodellen</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">JoL-on-FHIR - Lokal utvecklingsbygge (v0.1.0) byggt av FHIR (HL7® FHIR® Standard) Build Tools. Se <a href='https://fhir.inera.se/ig/jol-on-fhir/history.html'>katalogen över publicerade versioner</a></p><!--EndReleaseHeader-->
+  <h2>Mappning mot informationsmodellen</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#omfattade-delar" id="markdown-toc-omfattade-delar">Omfattade delar</a></li>
+  <li><a href="#avvikelser-och-designbeslut" id="markdown-toc-avvikelser-och-designbeslut">Avvikelser och designbeslut</a></li>
+  <li><a href="#syfte-med-mappningarna" id="markdown-toc-syfte-med-mappningarna">Syfte med mappningarna</a></li>
+  <li><a href="#mappningstabeller" id="markdown-toc-mappningstabeller">Mappningstabeller</a></li>
+  <li><a href="#fhir-element-utan-direkt-motsvarighet-i-informationsmodellen" id="markdown-toc-fhir-element-utan-direkt-motsvarighet-i-informationsmodellen">FHIR-element utan direkt motsvarighet i informationsmodellen</a></li>
+  <li><a href="#omappade-element" id="markdown-toc-omappade-element">Omappade element</a></li>
+</ul>
+
+</div>
+<p>Denna sida beskriver hur informationsunderlaget för <strong>Fasta kontakter</strong> har realiserats med HL7 FHIR.</p>
+
+<p>Mappningarna syftar till att skapa spårbarhet mellan den informatiska modellen och de FHIR-profiler som används i informationsutbytet. De visar vilket FHIR-element som bär respektive informationsmängd och dokumenterar designval där FHIR-realiseringen inte direkt motsvarar strukturen i informationsmodellen.</p>
+
+<h3 id="omfattade-delar">Omfattade delar</h3>
+
+<p>JoL-on-FHIR realiserar de delar av informationsmodellen som behövs för att tillhandahålla information om en persons fasta kontakter, inklusive:</p>
+
+<ul>
+  <li>den person som den fasta kontakten avser</li>
+  <li>typ av fast kontakt</li>
+  <li>den personal som är utsedd till fast kontakt, och personalens befattning</li>
+  <li>giltighetstid för den fasta kontakten</li>
+  <li>kontaktvägar och kontakttider</li>
+  <li>team som den fasta kontakten tillhör eller kan nås genom</li>
+  <li>vård- och omsorgsgivare och de enheter där uppdraget som fast kontakt finns, med besöksadress</li>
+</ul>
+
+<p>Den centrala informationsmängden <strong>Fast kontakt</strong> realiseras genom profilen <a href="StructureDefinition-inera-care-manager.html">Fast kontakt</a> (<code class="language-plaintext highlighter-rouge">IneraCareManager</code>).</p>
+
+<p>Information om ett team realiseras genom profilen <a href="StructureDefinition-inera-managing-team.html">Team</a> (<code class="language-plaintext highlighter-rouge">IneraManagingTeam</code>).</p>
+
+<p>Information om invånare, personal och organisationer realiseras genom referenser till profilerna för <code class="language-plaintext highlighter-rouge">Patient</code>, <code class="language-plaintext highlighter-rouge">PractitionerRole</code>, <code class="language-plaintext highlighter-rouge">Practitioner</code> och <code class="language-plaintext highlighter-rouge">Organization</code> i <a href="https://fhir.inera.se/ig/inera-core">Inera Core</a>.</p>
+
+<h3 id="avvikelser-och-designbeslut">Avvikelser och designbeslut</h3>
+
+<h4 id="fast-kontakt-representeras-med-careteam">Fast kontakt representeras med CareTeam</h4>
+
+<p>Informationsmodellen beskriver <strong>Fast kontakt</strong> som en relation mellan en invånare och en namngiven vård- eller omsorgspersonal med samordnande funktion.</p>
+
+<p>I denna IG realiseras relationen med FHIR-resursen <code class="language-plaintext highlighter-rouge">CareTeam</code>. Resursen har valts eftersom den kan uttrycka både invånaren (<code class="language-plaintext highlighter-rouge">CareTeam.subject</code>) och personalens roll i relationen (<code class="language-plaintext highlighter-rouge">CareTeam.participant.role</code>). <code class="language-plaintext highlighter-rouge">PractitionerRole</code>, som annars ligger nära begreppet, beskriver personalens roll i en organisation men saknar koppling till en invånare.</p>
+
+<p>En fast kontakt är alltså inte ett team i egentlig mening. Profilen <code class="language-plaintext highlighter-rouge">IneraCareManager</code> begränsar resursen så att den representerar en fast kontakt och inte ett generellt vård- eller omsorgsteam. Varje resurs beskriver en fast kontakt. En invånare med flera fasta kontakter har därför flera resurser.</p>
+
+<p><code class="language-plaintext highlighter-rouge">CareTeam.category</code> är fixerad till kategorin <code class="language-plaintext highlighter-rouge">fast-kontakt</code>. Typen av fast kontakt, exempelvis fast vårdkontakt eller fast omsorgskontakt, uttrycks separat med <code class="language-plaintext highlighter-rouge">CareTeam.participant.role</code>.</p>
+
+<h4 id="typ-av-fast-kontakt">Typ av fast kontakt</h4>
+
+<p>Informationsmodellen anger att andra typer av fasta kontakter än de som finns i kodverket kan anges som fritext. <code class="language-plaintext highlighter-rouge">CareTeam.participant.role</code> har därför en bindning av styrkan extensible till kodverket Typ av fast kontakt, och en invariant kräver att typen anges med kod, text eller båda. Koder från andra kodverk tillåts inte.</p>
+
+<h4 id="den-fasta-kontakten-representeras-genom-practitionerrole">Den fasta kontakten representeras genom PractitionerRole</h4>
+
+<p>Den namngivna personal som är fast kontakt representeras genom <code class="language-plaintext highlighter-rouge">CareTeam.participant.member</code>, som refererar till <code class="language-plaintext highlighter-rouge">PractitionerRole</code>.</p>
+
+<p>Detta gör det möjligt att skilja mellan personen och den roll eller organisatoriska kontext som personen verkar inom.</p>
+
+<p>Personens namn och identifierare representeras genom den <code class="language-plaintext highlighter-rouge">Practitioner</code> som refereras från <code class="language-plaintext highlighter-rouge">PractitionerRole.practitioner</code>.</p>
+
+<h4 id="befattning-uttrycks-på-practitionerrole">Befattning uttrycks på PractitionerRole</h4>
+
+<p>Befattning enligt KV Befattning uttrycks på <code class="language-plaintext highlighter-rouge">PractitionerRole.code</code> och inte på <code class="language-plaintext highlighter-rouge">Practitioner</code>. Befattning är knuten till personalens uppdrag i en organisation, vilket också är hur befattning hanteras i HSA. Tjänstekontraktet GetCareManagers har justerats på samma sätt. Ett legitimerat yrke kan vid behov uttryckas på <code class="language-plaintext highlighter-rouge">Practitioner.qualification</code>.</p>
+
+<h4 id="organisationer">Organisationer</h4>
+
+<p>Informationsmodellen beskriver flera organisationer kopplade till den fasta kontakten: vårdande enhet, vårdenhet och vårdgivare inom hälso- och sjukvård, samt omsorgsenhet och omsorgsgivare inom omsorg. Samtliga realiseras med <code class="language-plaintext highlighter-rouge">Organization</code>.</p>
+
+<p><code class="language-plaintext highlighter-rouge">PractitionerRole.organization</code> refererar till den mest specifika organisation där uppdraget som fast kontakt finns, i ordningen vårdande enhet, vårdenhet eller omsorgsenhet, och vårdgivare eller omsorgsgivare. Överordnade organisationer uttrycks med <code class="language-plaintext highlighter-rouge">Organization.partOf</code>. Vårdgivaren eller omsorgsgivaren nås därmed alltid genom att följa <code class="language-plaintext highlighter-rouge">partOf</code> uppåt.</p>
+
+<h4 id="startdatum-för-fast-kontakt">Startdatum för fast kontakt</h4>
+
+<p>Informationsmodellen anger <code class="language-plaintext highlighter-rouge">Fast kontakt.startdatum</code> som obligatoriskt. I källsystemen finns dock inte alltid information om när den fasta kontakten började gälla.</p>
+
+<p><code class="language-plaintext highlighter-rouge">CareTeam.period.start</code> har därför kardinaliteten <code class="language-plaintext highlighter-rouge">0..1</code> i <code class="language-plaintext highlighter-rouge">IneraCareManager</code>. Tjänstekontraktet GetCareManagers har justerats på samma sätt.</p>
+
+<p>En producent SKA tillhandahålla startdatum när uppgiften finns tillgänglig, men avsaknad av startdatum ska inte hindra att information om den fasta kontakten kan tillhandahållas.</p>
+
+<h4 id="team-och-kontakt-via-team">Team och kontakt via team</h4>
+
+<p>Informationsmodellen beskriver team som det team som den fasta kontakten tillhör.</p>
+
+<p>Kontaktvägen BÖR anges direkt på den fasta kontakten (<code class="language-plaintext highlighter-rouge">CareTeam.telecom</code>), även när den går till ett team, till exempel ett gemensamt telefonnummer. Bara när det inte är möjligt anges kontaktvägen på teamet, och den fasta kontakten kopplas till teamet med extensionen <a href="StructureDefinition-contact-via-team.html">Kontakt via team</a> (<code class="language-plaintext highlighter-rouge">contactViaTeam</code>) på <code class="language-plaintext highlighter-rouge">CareTeam.participant</code>. Extensionen refererar till ett <code class="language-plaintext highlighter-rouge">IneraManagingTeam</code>, och kontaktuppgifterna hämtas då från teamets <code class="language-plaintext highlighter-rouge">telecom</code>.</p>
+
+<h4 id="team-representeras-som-en-separat-careteam">Team representeras som en separat CareTeam</h4>
+
+<p>Informationsmodellens <code class="language-plaintext highlighter-rouge">Team</code> representeras med en separat <code class="language-plaintext highlighter-rouge">CareTeam</code>-resurs genom profilen <code class="language-plaintext highlighter-rouge">IneraManagingTeam</code>.</p>
+
+<p>För att skilja denna resurs från <code class="language-plaintext highlighter-rouge">IneraCareManager</code> är <code class="language-plaintext highlighter-rouge">CareTeam.category</code> fixerad till kategorin <code class="language-plaintext highlighter-rouge">team</code>.</p>
+
+<p>Teamet kan vara kopplat till en specifik invånare genom <code class="language-plaintext highlighter-rouge">CareTeam.subject</code>, men kopplingen är valfri eftersom ett team även kan existera oberoende av en viss invånare.</p>
+
+<p>Deltagare i teamet kan anges med <code class="language-plaintext highlighter-rouge">CareTeam.participant.member</code>. En deltagare kan representeras med antingen <code class="language-plaintext highlighter-rouge">PractitionerRole</code> eller <code class="language-plaintext highlighter-rouge">Practitioner</code>.</p>
+
+<h4 id="kontaktväg">Kontaktväg</h4>
+
+<p>Informationsmodellens <code class="language-plaintext highlighter-rouge">Kontaktväg</code> realiseras med <code class="language-plaintext highlighter-rouge">CareTeam.telecom</code> i både <code class="language-plaintext highlighter-rouge">IneraCareManager</code> och <code class="language-plaintext highlighter-rouge">IneraManagingTeam</code>, och med <code class="language-plaintext highlighter-rouge">Organization.contact.telecom</code> för organisationer.</p>
+
+<p>FHIR:s <code class="language-plaintext highlighter-rouge">ContactPoint.system</code> används för att ange kommunikationskanal, exempelvis <code class="language-plaintext highlighter-rouge">phone</code>, <code class="language-plaintext highlighter-rouge">email</code> eller <code class="language-plaintext highlighter-rouge">url</code>.</p>
+
+<p>Informationsmodellen möjliggör en mer detaljerad indelning av kontaktvägar, exempelvis publikt telefonnummer och direkttelefonnummer. Denna indelning realiseras inte i FHIR-profilerna eftersom skillnaden inte bedömts vara tillräckligt viktig för informationsutbytet för att motivera en egen extension. Olika typer av telefonnummer representeras därför som <code class="language-plaintext highlighter-rouge">phone</code>.</p>
+
+<h4 id="kontakttid">Kontakttid</h4>
+
+<p>Kontaktvägens tillgänglighet, exempelvis veckodagar och tider, uttrycks med extensionen <a href="StructureDefinition-contact-point-availability.html">Tillgänglighet för kontaktväg</a> (<code class="language-plaintext highlighter-rouge">availability</code>), som har datatypen <code class="language-plaintext highlighter-rouge">Availability</code>.</p>
+
+<p>HL7:s extension <code class="language-plaintext highlighter-rouge">extended-contact-availability</code> har samma datatyp men får inte användas på <code class="language-plaintext highlighter-rouge">ContactPoint</code>, bara på <code class="language-plaintext highlighter-rouge">ExtendedContactDetail</code>, <code class="language-plaintext highlighter-rouge">ContactDetail</code> och <code class="language-plaintext highlighter-rouge">Address</code>. Eftersom <code class="language-plaintext highlighter-rouge">CareTeam.telecom</code> är av typen <code class="language-plaintext highlighter-rouge">ContactPoint</code> behövs en egen extension.</p>
+
+<p>För organisationer uttrycks kontakttider med HL7:s extension <code class="language-plaintext highlighter-rouge">extended-contact-availability</code> på <code class="language-plaintext highlighter-rouge">Organization.contact</code>.</p>
+
+<h4 id="adress">Adress</h4>
+
+<p>Adress kopplas till organisationen och inte till den fasta kontakten eller teamet. Informationsmodellens <code class="language-plaintext highlighter-rouge">Besöksadress</code> för den vårdande enheten realiseras med <code class="language-plaintext highlighter-rouge">Organization.contact.address</code>. Adressen har ingen kontakttid. Tjänstekontraktet GetCareManagers justeras på samma sätt.</p>
+
+<h3 id="syfte-med-mappningarna">Syfte med mappningarna</h3>
+
+<p>Mappningarna nedan visar hur informationsmodellens element motsvaras av element i FHIR-profilerna.</p>
+
+<p>Mappningarna används för att:</p>
+
+<ul>
+  <li>verifiera att informationsbehovet täcks av profilerna</li>
+  <li>skapa spårbarhet mellan informationsmodell och teknisk realisering</li>
+  <li>synliggöra avvikelser mellan informationsmodellen och FHIR-realiseringen</li>
+  <li>dokumentera designbeslut som inte framgår direkt av profilerna</li>
+  <li>stödja implementatörer som behöver förstå var informationen representeras i FHIR</li>
+</ul>
+
+<p>Kardinaliteterna för informationsmodellen och FHIR-profilen redovisas separat när de skiljer sig åt.</p>
+
+<h3 id="mappningstabeller">Mappningstabeller</h3>
+
+<h4 id="fast-kontakt--ineracaremanager">Fast kontakt → IneraCareManager</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Modellelement</th>
+      <th style="text-align: right">Kard. IM</th>
+      <th>FHIR-profilelement</th>
+      <th style="text-align: right">Kard. FHIR</th>
+      <th>Notering</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Person.person-id</td>
+      <td style="text-align: right">1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.subject</code></td>
+      <td style="text-align: right">1..1</td>
+      <td>Refererar till <code class="language-plaintext highlighter-rouge">Patient</code>. Personens identifierare finns på den refererade Patient-resursen i <code class="language-plaintext highlighter-rouge">Patient.identifier</code>.</td>
+    </tr>
+    <tr>
+      <td>Fast kontakt.typ</td>
+      <td style="text-align: right">1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.participant.role</code></td>
+      <td style="text-align: right">1..1</td>
+      <td>Anger vilken typ av fast kontakt relationen avser. Kod från <code class="language-plaintext highlighter-rouge">TypAvFastKontaktVS</code>, text eller båda.</td>
+    </tr>
+    <tr>
+      <td>Fast kontakt.kommentar</td>
+      <td style="text-align: right">0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.note</code></td>
+      <td style="text-align: right">0..*</td>
+      <td>Kommentar som får visas för invånaren. Interna kommentarer förmedlas inte. FHIR-modellens öppnare kardinalitet har behållits.</td>
+    </tr>
+    <tr>
+      <td>Fast kontakt.startdatum</td>
+      <td style="text-align: right">1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.period.start</code></td>
+      <td style="text-align: right">0..1</td>
+      <td>Startdatum finns inte alltid dokumenterat i källsystemen och är därför frivilligt i FHIR-profilen.</td>
+    </tr>
+    <tr>
+      <td>Fast kontakt.slutdatum</td>
+      <td style="text-align: right">0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.period.end</code></td>
+      <td style="text-align: right">0..1</td>
+      <td>Datum då den fasta kontakten upphör att gälla.</td>
+    </tr>
+    <tr>
+      <td>Personal</td>
+      <td style="text-align: right">—</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.participant.member</code></td>
+      <td style="text-align: right">1..1</td>
+      <td>Referens till <code class="language-plaintext highlighter-rouge">PractitionerRole</code> som representerar den namngivna vård- eller omsorgspersonalen i den aktuella rollen.</td>
+    </tr>
+    <tr>
+      <td>Team</td>
+      <td style="text-align: right">—</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.participant.extension[contactViaTeam]</code></td>
+      <td style="text-align: right">0..1</td>
+      <td>Referens till <code class="language-plaintext highlighter-rouge">IneraManagingTeam</code> när kontaktvägen inte kan anges direkt på den fasta kontakten.</td>
+    </tr>
+    <tr>
+      <td>Kontaktväg.kontaktvägstyp</td>
+      <td style="text-align: right">1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.telecom.system</code></td>
+      <td style="text-align: right">0..1</td>
+      <td>Anger kommunikationskanal enligt FHIR <code class="language-plaintext highlighter-rouge">ContactPoint.system</code>. Informationsmodellens mer detaljerade typer av telefonnummer realiseras inte.</td>
+    </tr>
+    <tr>
+      <td>Kontaktväg.värde</td>
+      <td style="text-align: right">0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.telecom.value</code></td>
+      <td style="text-align: right">0..1</td>
+      <td>Telefonnummer, e-postadress, URL eller motsvarande.</td>
+    </tr>
+    <tr>
+      <td>Kontakttid.veckodag</td>
+      <td style="text-align: right">0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.telecom.extension[availability].valueAvailability.availableTime.daysOfWeek</code></td>
+      <td style="text-align: right">0..*</td>
+      <td>Flera veckodagar kan anges för samma tider. Saknas veckodag gäller tiderna alla dagar.</td>
+    </tr>
+    <tr>
+      <td>Kontakttid.starttid</td>
+      <td style="text-align: right">1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.telecom.extension[availability].valueAvailability.availableTime.availableStartTime</code></td>
+      <td style="text-align: right">0..1</td>
+      <td>Frivillig i FHIR. Saknas starttid gäller tillgängligheten från dagens början.</td>
+    </tr>
+    <tr>
+      <td>Kontakttid.sluttid</td>
+      <td style="text-align: right">1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.telecom.extension[availability].valueAvailability.availableTime.availableEndTime</code></td>
+      <td style="text-align: right">0..1</td>
+      <td>Frivillig i FHIR. Saknas sluttid gäller tillgängligheten till dagens slut.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="team--ineramanagingteam">Team → IneraManagingTeam</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Modellelement</th>
+      <th style="text-align: right">Kard. IM</th>
+      <th>FHIR-profilelement</th>
+      <th style="text-align: right">Kard. FHIR</th>
+      <th>Notering</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Team.id</td>
+      <td style="text-align: right">1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.identifier</code></td>
+      <td style="text-align: right">0..*</td>
+      <td>Identifierare för teamet. Frivillig i FHIR-profilen enligt designbeslut, eftersom alla källsystem inte har en identifierare för team.</td>
+    </tr>
+    <tr>
+      <td>Team.namn</td>
+      <td style="text-align: right">0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.name</code></td>
+      <td style="text-align: right">0..1</td>
+      <td>Teamets namn.</td>
+    </tr>
+    <tr>
+      <td>Team.kommentar</td>
+      <td style="text-align: right">0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.note</code></td>
+      <td style="text-align: right">0..*</td>
+      <td>Kommentar som får visas för invånaren. Interna kommentarer förmedlas inte. FHIR-modellens öppnare kardinalitet har behållits.</td>
+    </tr>
+    <tr>
+      <td>Person.person-id</td>
+      <td style="text-align: right">1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.subject</code></td>
+      <td style="text-align: right">0..1</td>
+      <td>Refererar till <code class="language-plaintext highlighter-rouge">Patient</code> när teamet är kopplat till en specifik invånare. Personens identifierare finns i <code class="language-plaintext highlighter-rouge">Patient.identifier</code>.</td>
+    </tr>
+    <tr>
+      <td>Personal</td>
+      <td style="text-align: right">—</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.participant.member</code></td>
+      <td style="text-align: right">0..1 per deltagare</td>
+      <td>En deltagare representeras med <code class="language-plaintext highlighter-rouge">PractitionerRole</code> eller <code class="language-plaintext highlighter-rouge">Practitioner</code>. <code class="language-plaintext highlighter-rouge">CareTeam.participant</code> kan upprepas för flera deltagare.</td>
+    </tr>
+    <tr>
+      <td>Vårdande enhet / Omsorgsenhet</td>
+      <td style="text-align: right">—</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.managingOrganization</code></td>
+      <td style="text-align: right">0..*</td>
+      <td>Den enhet som teamet tillhör.</td>
+    </tr>
+    <tr>
+      <td>Kontaktväg.kontaktvägstyp</td>
+      <td style="text-align: right">1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.telecom.system</code></td>
+      <td style="text-align: right">0..1</td>
+      <td>Anger kommunikationskanal. Informationsmodellens mer detaljerade typer av telefonnummer realiseras inte.</td>
+    </tr>
+    <tr>
+      <td>Kontaktväg.värde</td>
+      <td style="text-align: right">0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.telecom.value</code></td>
+      <td style="text-align: right">0..1</td>
+      <td>Telefonnummer, e-postadress, URL eller motsvarande.</td>
+    </tr>
+    <tr>
+      <td>Kontakttid.veckodag</td>
+      <td style="text-align: right">0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.telecom.extension[availability].valueAvailability.availableTime.daysOfWeek</code></td>
+      <td style="text-align: right">0..*</td>
+      <td>Flera veckodagar kan anges för samma tider. Saknas veckodag gäller tiderna alla dagar.</td>
+    </tr>
+    <tr>
+      <td>Kontakttid.starttid</td>
+      <td style="text-align: right">1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.telecom.extension[availability].valueAvailability.availableTime.availableStartTime</code></td>
+      <td style="text-align: right">0..1</td>
+      <td>Frivillig i FHIR. Saknas starttid gäller tillgängligheten från dagens början.</td>
+    </tr>
+    <tr>
+      <td>Kontakttid.sluttid</td>
+      <td style="text-align: right">1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.telecom.extension[availability].valueAvailability.availableTime.availableEndTime</code></td>
+      <td style="text-align: right">0..1</td>
+      <td>Frivillig i FHIR. Saknas sluttid gäller tillgängligheten till dagens slut.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Kardinaliteter markerade med <code class="language-plaintext highlighter-rouge">—</code> preciseras av respektive refererad profil eller extension.</p>
+
+<h4 id="personal--practitionerrole-och-practitioner">Personal → PractitionerRole och Practitioner</h4>
+
+<p><code class="language-plaintext highlighter-rouge">PractitionerRole</code> och <code class="language-plaintext highlighter-rouge">Practitioner</code> uttrycks med profilerna <a href="https://fhir.inera.se/ig/inera-core/StructureDefinition-inera-core-practitionerrole.html">Inera Core PractitionerRole</a> och <a href="https://fhir.inera.se/ig/inera-core/StructureDefinition-inera-core-practitioner.html">Inera Core Practitioner</a>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Modellelement</th>
+      <th style="text-align: right">Kard. IM</th>
+      <th>FHIR-element</th>
+      <th style="text-align: right">Kard. FHIR</th>
+      <th>Notering</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Personal.id</td>
+      <td style="text-align: right">1</td>
+      <td><code class="language-plaintext highlighter-rouge">Practitioner.identifier</code></td>
+      <td style="text-align: right">0..*</td>
+      <td>HSA-id (<code class="language-plaintext highlighter-rouge">urn:oid:1.2.752.29.4.19</code>) för hälso- och sjukvårdspersonal. För omsorgspersonal kan annan identifierare användas.</td>
+    </tr>
+    <tr>
+      <td>Personal.namn</td>
+      <td style="text-align: right">1</td>
+      <td><code class="language-plaintext highlighter-rouge">Practitioner.name</code></td>
+      <td style="text-align: right">0..*</td>
+      <td>Fullständigt namn i <code class="language-plaintext highlighter-rouge">HumanName.text</code>, eller uppdelat i <code class="language-plaintext highlighter-rouge">given</code> och <code class="language-plaintext highlighter-rouge">family</code> om källsystemet har namnet uppdelat.</td>
+    </tr>
+    <tr>
+      <td>Personal.befattning</td>
+      <td style="text-align: right">0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">PractitionerRole.code</code></td>
+      <td style="text-align: right">0..*</td>
+      <td>Kod enligt KV Befattning (<code class="language-plaintext highlighter-rouge">urn:oid:1.2.752.129.2.2.1.4</code>).</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code class="language-plaintext highlighter-rouge">IneraManagingTeam</code> tillåter även en direkt referens till <code class="language-plaintext highlighter-rouge">Practitioner</code> för en teamdeltagare.</p>
+
+<h4 id="organisationer--organization">Organisationer → Organization</h4>
+
+<p><code class="language-plaintext highlighter-rouge">Organization</code> uttrycks med profilen <a href="https://fhir.inera.se/ig/inera-core/StructureDefinition-inera-core-organization.html">Inera Core Organization</a>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Modellelement</th>
+      <th style="text-align: right">Kard. IM</th>
+      <th>FHIR-element</th>
+      <th style="text-align: right">Kard. FHIR</th>
+      <th>Notering</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Vårdande enhet</td>
+      <td style="text-align: right">—</td>
+      <td><code class="language-plaintext highlighter-rouge">PractitionerRole.organization</code> → <code class="language-plaintext highlighter-rouge">Organization</code></td>
+      <td style="text-align: right">0..1</td>
+      <td>Den mest specifika organisationen för uppdraget som fast kontakt.</td>
+    </tr>
+    <tr>
+      <td>Vårdenhet, Vårdgivare</td>
+      <td style="text-align: right">—</td>
+      <td><code class="language-plaintext highlighter-rouge">Organization.partOf</code></td>
+      <td style="text-align: right">0..1</td>
+      <td>Överordnade organisationer nås via <code class="language-plaintext highlighter-rouge">partOf</code>.</td>
+    </tr>
+    <tr>
+      <td>Omsorgsenhet, Omsorgsgivare</td>
+      <td style="text-align: right">—</td>
+      <td><code class="language-plaintext highlighter-rouge">PractitionerRole.organization</code> respektive <code class="language-plaintext highlighter-rouge">Organization.partOf</code></td>
+      <td style="text-align: right">0..1</td>
+      <td>Motsvarande struktur inom omsorg.</td>
+    </tr>
+    <tr>
+      <td>*.id</td>
+      <td style="text-align: right">1 / 0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">Organization.identifier</code></td>
+      <td style="text-align: right">0..*</td>
+      <td>HSA-id (<code class="language-plaintext highlighter-rouge">urn:oid:1.2.752.29.4.19</code>). Valfri för omsorgsenhet och omsorgsgivare i informationsmodellen.</td>
+    </tr>
+    <tr>
+      <td>*.namn</td>
+      <td style="text-align: right">1</td>
+      <td><code class="language-plaintext highlighter-rouge">Organization.name</code></td>
+      <td style="text-align: right">0..1</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Omsorgsenhet.ort</td>
+      <td style="text-align: right">0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">Organization.contact.address.city</code></td>
+      <td style="text-align: right">0..1</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Besöksadress.adress</td>
+      <td style="text-align: right">1</td>
+      <td><code class="language-plaintext highlighter-rouge">Organization.contact.address.line</code></td>
+      <td style="text-align: right">0..*</td>
+      <td><code class="language-plaintext highlighter-rouge">Address.type</code> = <code class="language-plaintext highlighter-rouge">physical</code>.</td>
+    </tr>
+    <tr>
+      <td>Besöksadress.ort</td>
+      <td style="text-align: right">1</td>
+      <td><code class="language-plaintext highlighter-rouge">Organization.contact.address.city</code></td>
+      <td style="text-align: right">0..1</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Kontaktväg</td>
+      <td style="text-align: right">—</td>
+      <td><code class="language-plaintext highlighter-rouge">Organization.contact.telecom</code></td>
+      <td style="text-align: right">0..*</td>
+      <td>Kontakttider uttrycks med HL7:s extension <code class="language-plaintext highlighter-rouge">extended-contact-availability</code> på <code class="language-plaintext highlighter-rouge">Organization.contact</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="fhir-element-utan-direkt-motsvarighet-i-informationsmodellen">FHIR-element utan direkt motsvarighet i informationsmodellen</h3>
+
+<p>Vissa element behövs i FHIR-realiseringen men har ingen direkt motsvarighet som attribut i informationsmodellen.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>FHIR-element</th>
+      <th>Användning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.category</code></td>
+      <td>Skiljer en <code class="language-plaintext highlighter-rouge">IneraCareManager</code> från ett <code class="language-plaintext highlighter-rouge">IneraManagingTeam</code> genom de fixerade kategorierna <code class="language-plaintext highlighter-rouge">fast-kontakt</code> respektive <code class="language-plaintext highlighter-rouge">team</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.status</code></td>
+      <td>Användningen är inte fastställd i denna version. Giltighetstiden uttrycks med <code class="language-plaintext highlighter-rouge">period</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">IneraCareManager.identifier</code></td>
+      <td>Identifierare som källsystemet använder för relationen fast kontakt.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">IneraManagingTeam.period</code></td>
+      <td>Kan beskriva under vilken period teamet är relevant i det aktuella sammanhanget.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">IneraManagingTeam.participant</code></td>
+      <td>Möjliggör representation av de aktörer som ingår i teamet.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">availableTime.extension[period]</code></td>
+      <td>Anger under vilken datumperiod veckodagar och tider gäller, till exempel sommartider. Perioden finns inte i informationsmodellen men behövs eftersom källsystemen har tider som gäller under begränsade perioder. Tider med period har företräde framför tider utan period.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="omappade-element">Omappade element</h3>
+
+<p>Följande delar av informationsmodellen realiseras inte i nuvarande version av IG:n.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Modellelement</th>
+      <th>Orsak till att det inte mappas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Hälsoärende</td>
+      <td>Det finns i nuläget inte verksamhetsmässigt stöd för att strukturerat ange vilket hälsoärende den fasta kontakten hör till.</td>
+    </tr>
+    <tr>
+      <td>Ändringsorsak</td>
+      <td>Det finns i nuläget inte verksamhetsmässigt stöd för att strukturerat dokumentera orsaken till en ändring av den fasta kontakten.</td>
+    </tr>
+    <tr>
+      <td>Version</td>
+      <td>Det finns i nuläget inte verksamhetsmässigt stöd för att strukturerat dokumentera versionen av den fasta kontakten.</td>
+    </tr>
+    <tr>
+      <td>Person, utöver person-id</td>
+      <td><code class="language-plaintext highlighter-rouge">Patient</code> är inte profilerad. Namn och kön hämtas från andra källor.</td>
+    </tr>
+    <tr>
+      <td>Person.sekretessmarkering, Person.skyddad folkbokföring</td>
+      <td>Hanteras inom frågan om åtkomst och spärr, som inte ingår i denna version.</td>
+    </tr>
+    <tr>
+      <td>Adress (personens kontaktadress)</td>
+      <td>Ingår inte i informationsutbytet om fasta kontakter.</td>
+    </tr>
+    <tr>
+      <td>Listning</td>
+      <td>Tillhör domänen Listning och realiseras inte i denna IG.</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
+          Paket inera.fhir.jol-on-fhir#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
+          Genererad 
+  <span title="2026-12-20 10:00:00 +0000">
+    2026-12-20
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Länkar: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Innehållsförteckning</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA-rapport</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

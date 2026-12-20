@@ -1,0 +1,47 @@
+# inera.fhir.jol-on-fhir#0.1.0: JoL-on-FHIR(sv)
+
+## Pages
+
+* [Hem](sv/index.md)
+* [Nedladdningar](sv/downloads.md)
+* [Mappning mot informationsmodellen](sv/mappings.md)
+* [Informationsunderlag](sv/information-basis.md)
+* [Om](sv/about.md)
+* [Versionshistorik](sv/version-history.md)
+* [Inledning](sv/introduction.md)
+* [Fasta kontakter](sv/fasta-kontakter.md)
+* [Regler för informationen](sv/information-rules.md)
+* [Sammanfattning av artefakter](sv/artifacts.md)
+
+## Resources
+
+### CodeSystems
+
+* [Typ av CareTeam](sv/CodeSystem-typ-av-careteam-cs.md)
+* [Typ av fast kontakt](sv/CodeSystem-typ-av-fast-kontakt-cs.md)
+
+### ValueSets
+
+* [Urval typ av CareTeam](sv/ValueSet-typ-av-careteam-vs.md)
+* [Urval typ av fast kontakt](sv/ValueSet-typ-av-fast-kontakt-vs.md)
+
+### Resource Profiles
+
+* [Fast kontakt](sv/StructureDefinition-inera-care-manager.md)
+* [Team](sv/StructureDefinition-inera-managing-team.md)
+
+### Extensions
+
+* [Period för tillgänglig tid](sv/StructureDefinition-available-time-period.md)
+* [Tillgänglighet för kontaktväg](sv/StructureDefinition-contact-point-availability.md)
+* [Kontakt via team](sv/StructureDefinition-contact-via-team.md)
+
+### ImplementationGuides
+
+* [JoL-on-FHIR](sv/ImplementationGuide-inera.fhir.jol-on-fhir.md)
+
+### Examples
+
+* [ExampleCareManager (CareTeam)](sv/CareTeam-ExampleCareManager.md)
+* [ExampleCareManagerAnnanFastKontakt (CareTeam)](sv/CareTeam-ExampleCareManagerAnnanFastKontakt.md)
+* [Norra teamet (CareTeam)](sv/CareTeam-ExampleManagingTeam.md)

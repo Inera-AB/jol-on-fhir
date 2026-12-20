@@ -1,0 +1,57 @@
+# Urval typ av fast kontakt - JoL-on-FHIR v0.1.0
+
+## ValueSet: Urval typ av fast kontakt 
+
+ **References** 
+
+* [Fast kontakt](StructureDefinition-inera-care-manager.md)
+
+### Logisk definition (CLD)
+
+ 
+
+### Expansion
+
+-------
+
+ [Beskrivning av ovanstående tabell(er)](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#terminology). 
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "ValueSet",
+  "id" : "typ-av-fast-kontakt-vs",
+  "url" : "https://fhir.inera.se/ig/jol-on-fhir/ValueSet/typ-av-fast-kontakt-vs",
+  "version" : "0.1.0",
+  "name" : "TypAvFastKontaktVS",
+  "title" : "Urval typ av fast kontakt",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-20T10:00:43+00:00",
+  "publisher" : "Inera AB",
+  "contact" : [{
+    "name" : "Inera AB",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.inera.se"
+    }]
+  }],
+  "description" : "Tillåtna typer av fast kontakt",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "SE",
+      "display" : "Sweden"
+    }]
+  }],
+  "compose" : {
+    "include" : [{
+      "system" : "https://terminologitjansten.inera.se/inera-kodverksforvaltning/kodverk/kv_typ_av_fast_kontakt"
+    }]
+  }
+}
+
+```

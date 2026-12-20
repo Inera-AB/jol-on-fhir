@@ -1,0 +1,126 @@
+JolOnFhir : Validation Results
+=========================================
+
+err = 0, warn = 6, info = 56, broken links = 0
+IG Publisher Version: 3.0.4 Out of date - current version is 3.0.11
+Generated Sun Dec 20 10:02:29 UTC 2026. FHIR version 5.0.0 for inera.fhir.jol-on-fhir#0.1.0 (canonical = https://fhir.inera.se/ig/jol-on-fhir)
+ Build Errors : 0 / 0 / 0
+ /home/runner/work/jol-on-fhir/jol-on-fhir/fsh-generated/resources/CareTeam-ExampleCareManager : 0 / 0 / 3
+ /home/runner/work/jol-on-fhir/jol-on-fhir/fsh-generated/resources/CareTeam-ExampleCareManagerAnnanFastKontakt : 0 / 0 / 3
+ /home/runner/work/jol-on-fhir/jol-on-fhir/fsh-generated/resources/CareTeam-ExampleManagingTeam : 0 / 0 / 3
+ /home/runner/work/jol-on-fhir/jol-on-fhir/fsh-generated/resources/CodeSystem-typ-av-careteam-cs : 0 / 2 / 4
+ /home/runner/work/jol-on-fhir/jol-on-fhir/fsh-generated/resources/CodeSystem-typ-av-fast-kontakt-cs : 0 / 1 / 4
+ /home/runner/work/jol-on-fhir/jol-on-fhir/fsh-generated/resources/ImplementationGuide-inera.fhir.jol-on-fhir : 0 / 0 / 20
+ /home/runner/work/jol-on-fhir/jol-on-fhir/fsh-generated/resources/StructureDefinition-available-time-period : 0 / 0 / 4
+ /home/runner/work/jol-on-fhir/jol-on-fhir/fsh-generated/resources/StructureDefinition-contact-point-availability : 0 / 0 / 4
+ /home/runner/work/jol-on-fhir/jol-on-fhir/fsh-generated/resources/StructureDefinition-contact-via-team : 0 / 0 / 4
+ /home/runner/work/jol-on-fhir/jol-on-fhir/fsh-generated/resources/StructureDefinition-inera-care-manager : 0 / 1 / 6
+ /home/runner/work/jol-on-fhir/jol-on-fhir/fsh-generated/resources/StructureDefinition-inera-managing-team : 0 / 0 / 8
+ /home/runner/work/jol-on-fhir/jol-on-fhir/fsh-generated/resources/ValueSet-typ-av-careteam-vs : 0 / 1 / 3
+ /home/runner/work/jol-on-fhir/jol-on-fhir/fsh-generated/resources/ValueSet-typ-av-fast-kontakt-vs : 0 / 1 / 3
+</table>
+
+== n/a ==
+
+
+== fsh-generated/resources/CareTeam-ExampleCareManager.json ==
+INFORMATION: CareTeam/ExampleCareManager: CareTeam.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/Patient-ExamplePatient.html' vid 'div/p/a' för 'Anna Andersson' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CareTeam/ExampleCareManager: CareTeam.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/PractitionerRole-ExamplePractitionerRole.html' vid 'div/table/tr/td/a' för 'Eva Svensson, sjuksköterska' är inte ett brett stött protokoll och bör kontrolleras
+
+
+== fsh-generated/resources/CareTeam-ExampleCareManagerAnnanFastKontakt.json ==
+INFORMATION: CareTeam/ExampleCareManagerAnnanFastKontakt: CareTeam.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/Patient-ExamplePatient.html' vid 'div/p/a' för 'Anna Andersson  Female, Födelsedatum: 1978-05-23 ( http://electronichealth.se/identifier/personnummer#197805232382)' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CareTeam/ExampleCareManagerAnnanFastKontakt: CareTeam.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/PractitionerRole-ExamplePractitionerRole.html' vid 'div/table/tr/td/a' för 'Eva Svensson (urn:oid:1.2.752.29.4.19#SE2321000016-ABC123): Sjuksköterska at Vårdcentralen Solrosen (urn:oid:1.2.752.29.4.19#SE2321000016-VC123)' är inte ett brett stött protokoll och bör kontrolleras
+
+
+== fsh-generated/resources/CareTeam-ExampleManagingTeam.json ==
+INFORMATION: CareTeam/ExampleManagingTeam: CareTeam.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/PractitionerRole-ExamplePractitionerRole.html' vid 'div/table/tr/td/a' för 'Eva Svensson, sjuksköterska' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CareTeam/ExampleManagingTeam: CareTeam.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/Organization-ExampleOrganization.html' vid 'div/p/a' för 'Vårdcentralen Solrosen (urn:oid:1.2.752.29.4.19#SE2321000016-VC123)' är inte ett brett stött protokoll och bör kontrolleras
+
+
+== fsh-generated/resources/CodeSystem-typ-av-careteam-cs.json ==
+INFORMATION: CodeSystem/typ-av-careteam-cs: CodeSystem.jurisdiction[0]: Reference to deprecated ValueSet http://hl7.org/fhir/ValueSet/jurisdiction|5.0.0
+INFORMATION: CodeSystem/typ-av-careteam-cs: CodeSystem.jurisdiction[0].coding[0].display: There are no valid display names found for the code urn:iso:std:iso:3166#SE for language(s) 'sv'. The display is 'Sweden' which is a valid display for the default language
+INFORMATION: CodeSystem/typ-av-careteam-cs: CodeSystem: CodeSystems BÖR ha ett angivet värde för caseSensitive-elementet så att användare tydligt förstår kodsystemets status och betydelse
+WARNING: CodeSystem/typ-av-careteam-cs: CodeSystem: Publicerade kodsystem BÖR följa ShareableCodeSystem-profilen, som anger att elementet CodeSystem.caseSensitive är obligatoriskt, men det är inte närvarande
+WARNING: Resource: The resource CodeSystem/typ-av-careteam-cs should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/CodeSystem-typ-av-fast-kontakt-cs.json ==
+INFORMATION: CodeSystem/typ-av-fast-kontakt-cs: CodeSystem.jurisdiction[0]: Reference to deprecated ValueSet http://hl7.org/fhir/ValueSet/jurisdiction|5.0.0
+INFORMATION: CodeSystem/typ-av-fast-kontakt-cs: CodeSystem.jurisdiction[0].coding[0].display: There are no valid display names found for the code urn:iso:std:iso:3166#SE for language(s) 'sv'. The display is 'Sweden' which is a valid display for the default language
+INFORMATION: CodeSystem/typ-av-fast-kontakt-cs: CodeSystem: CodeSystems BÖR ha ett angivet värde för caseSensitive-elementet så att användare tydligt förstår kodsystemets status och betydelse
+WARNING: CodeSystem/typ-av-fast-kontakt-cs: CodeSystem: Publicerade kodsystem BÖR följa ShareableCodeSystem-profilen, som anger att elementet CodeSystem.caseSensitive är obligatoriskt, men det är inte närvarande
+
+
+== fsh-generated/resources/ImplementationGuide-inera.fhir.jol-on-fhir.json ==
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.jurisdiction[0]: Reference to deprecated ValueSet http://hl7.org/fhir/ValueSet/jurisdiction|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.jurisdiction[0].coding[0].display: There are no valid display names found for the code urn:iso:std:iso:3166#SE for language(s) 'sv'. The display is 'Sweden' which is a valid display for the default language
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.definition.parameter[7].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.definition.parameter[8].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.definition.parameter[9].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.definition.parameter[10].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.definition.parameter[11].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.definition.parameter[12].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.definition.parameter[13].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.definition.parameter[14].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.definition.parameter[15].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.definition.parameter[16].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.definition.parameter[17].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.definition.parameter[18].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.definition.parameter[19].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.definition.parameter[20].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.definition.parameter[21].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.jol-on-fhir: ImplementationGuide.definition.parameter[27].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: Resource: The resource ImplementationGuide/inera.fhir.jol-on-fhir could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-available-time-period.json ==
+INFORMATION: StructureDefinition/available-time-period: StructureDefinition.jurisdiction[0]: Reference to deprecated ValueSet http://hl7.org/fhir/ValueSet/jurisdiction|5.0.0
+INFORMATION: StructureDefinition/available-time-period: StructureDefinition.jurisdiction[0].coding[0].display: There are no valid display names found for the code urn:iso:std:iso:3166#SE for language(s) 'sv'. The display is 'Sweden' which is a valid display for the default language
+INFORMATION: Resource: The resource StructureDefinition/available-time-period could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-contact-point-availability.json ==
+INFORMATION: StructureDefinition/contact-point-availability: StructureDefinition.jurisdiction[0]: Reference to deprecated ValueSet http://hl7.org/fhir/ValueSet/jurisdiction|5.0.0
+INFORMATION: StructureDefinition/contact-point-availability: StructureDefinition.jurisdiction[0].coding[0].display: There are no valid display names found for the code urn:iso:std:iso:3166#SE for language(s) 'sv'. The display is 'Sweden' which is a valid display for the default language
+INFORMATION: Resource: The resource StructureDefinition/contact-point-availability could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-contact-via-team.json ==
+INFORMATION: StructureDefinition/contact-via-team: StructureDefinition.jurisdiction[0]: Reference to deprecated ValueSet http://hl7.org/fhir/ValueSet/jurisdiction|5.0.0
+INFORMATION: StructureDefinition/contact-via-team: StructureDefinition.jurisdiction[0].coding[0].display: There are no valid display names found for the code urn:iso:std:iso:3166#SE for language(s) 'sv'. The display is 'Sweden' which is a valid display for the default language
+INFORMATION: Resource: The resource StructureDefinition/contact-via-team could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-inera-care-manager.json ==
+INFORMATION: StructureDefinition/inera-care-manager: StructureDefinition.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-patient.html' vid 'div/table/tr/td/a' för 'Inera Core Patient' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: StructureDefinition/inera-care-manager: StructureDefinition.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-practitionerrole.html' vid 'div/table/tr/td/a' för 'Inera Core PractitionerRole' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: StructureDefinition/inera-care-manager: StructureDefinition.jurisdiction[0]: Reference to deprecated ValueSet http://hl7.org/fhir/ValueSet/jurisdiction|5.0.0
+INFORMATION: StructureDefinition/inera-care-manager: StructureDefinition.jurisdiction[0].coding[0].display: There are no valid display names found for the code urn:iso:std:iso:3166#SE for language(s) 'sv'. The display is 'Sweden' which is a valid display for the default language
+WARNING: StructureDefinition/inera-care-manager: StructureDefinition.differential.element[28]: Constraint failed: eld-27: 'Mappings SHOULD be unique by key (mapping.select(identity).isDistinct())' at CareTeam.participant.member (defined in http://hl7.org/fhir/StructureDefinition/ElementDefinition)
+INFORMATION: Resource: The resource StructureDefinition/inera-care-manager could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-inera-managing-team.json ==
+INFORMATION: StructureDefinition/inera-managing-team: StructureDefinition.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-patient.html' vid 'div/table/tr/td/a' för 'Inera Core Patient' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: StructureDefinition/inera-managing-team: StructureDefinition.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-practitionerrole.html' vid 'div/table/tr/td/a' för 'Inera Core PractitionerRole' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: StructureDefinition/inera-managing-team: StructureDefinition.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-practitioner.html' vid 'div/table/tr/td/a' för 'Inera Core Practitioner' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: StructureDefinition/inera-managing-team: StructureDefinition.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-organization.html' vid 'div/table/tr/td/a' för 'Inera Core Organization' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: StructureDefinition/inera-managing-team: StructureDefinition.jurisdiction[0]: Reference to deprecated ValueSet http://hl7.org/fhir/ValueSet/jurisdiction|5.0.0
+INFORMATION: StructureDefinition/inera-managing-team: StructureDefinition.jurisdiction[0].coding[0].display: There are no valid display names found for the code urn:iso:std:iso:3166#SE for language(s) 'sv'. The display is 'Sweden' which is a valid display for the default language
+INFORMATION: Resource: The resource StructureDefinition/inera-managing-team could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/ValueSet-typ-av-careteam-vs.json ==
+INFORMATION: ValueSet/typ-av-careteam-vs: ValueSet.jurisdiction[0]: Reference to deprecated ValueSet http://hl7.org/fhir/ValueSet/jurisdiction|5.0.0
+INFORMATION: ValueSet/typ-av-careteam-vs: ValueSet.jurisdiction[0].coding[0].display: There are no valid display names found for the code urn:iso:std:iso:3166#SE for language(s) 'sv'. The display is 'Sweden' which is a valid display for the default language
+WARNING: Resource: The resource ValueSet/typ-av-careteam-vs should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/ValueSet-typ-av-fast-kontakt-vs.json ==
+INFORMATION: ValueSet/typ-av-fast-kontakt-vs: ValueSet.jurisdiction[0]: Reference to deprecated ValueSet http://hl7.org/fhir/ValueSet/jurisdiction|5.0.0
+INFORMATION: ValueSet/typ-av-fast-kontakt-vs: ValueSet.jurisdiction[0].coding[0].display: There are no valid display names found for the code urn:iso:std:iso:3166#SE for language(s) 'sv'. The display is 'Sweden' which is a valid display for the default language
+WARNING: Resource: The resource ValueSet/typ-av-fast-kontakt-vs should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+

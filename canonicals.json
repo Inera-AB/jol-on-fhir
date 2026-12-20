@@ -1,0 +1,71 @@
+[{
+  "id" : "typ-av-careteam-cs",
+  "type" : "CodeSystem",
+  "url" : "https://fhir.inera.se/ig/jol-on-fhir/CodeSystem/typ-av-careteam-cs",
+  "version" : "0.1.0",
+  "name" : "TypAvCareTeamCS"
+},
+{
+  "id" : "inera.fhir.jol-on-fhir",
+  "type" : "ImplementationGuide",
+  "url" : "https://fhir.inera.se/ig/jol-on-fhir/ImplementationGuide/inera.fhir.jol-on-fhir",
+  "version" : "0.1.0",
+  "name" : "JolOnFhir"
+},
+{
+  "id" : "available-time-period",
+  "type" : "StructureDefinition",
+  "url" : "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/available-time-period",
+  "version" : "0.1.0",
+  "name" : "IneraAvailableTimePeriodExtension"
+},
+{
+  "id" : "contact-point-availability",
+  "type" : "StructureDefinition",
+  "url" : "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/contact-point-availability",
+  "version" : "0.1.0",
+  "name" : "IneraContactPointAvailabilityExtension"
+},
+{
+  "id" : "contact-via-team",
+  "type" : "StructureDefinition",
+  "url" : "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/contact-via-team",
+  "version" : "0.1.0",
+  "name" : "IneraContactViaTeamExtension"
+},
+{
+  "id" : "inera-care-manager",
+  "type" : "StructureDefinition",
+  "url" : "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/inera-care-manager",
+  "version" : "0.1.0",
+  "name" : "IneraCareManager"
+},
+{
+  "id" : "inera-managing-team",
+  "type" : "StructureDefinition",
+  "url" : "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/inera-managing-team",
+  "version" : "0.1.0",
+  "name" : "IneraManagingTeam"
+},
+{
+  "id" : "typ-av-careteam-vs",
+  "type" : "ValueSet",
+  "url" : "https://fhir.inera.se/ig/jol-on-fhir/ValueSet/typ-av-careteam-vs",
+  "version" : "0.1.0",
+  "name" : "TypAvCareTeamVS"
+},
+{
+  "id" : "typ-av-fast-kontakt-vs",
+  "type" : "ValueSet",
+  "url" : "https://fhir.inera.se/ig/jol-on-fhir/ValueSet/typ-av-fast-kontakt-vs",
+  "version" : "0.1.0",
+  "name" : "TypAvFastKontaktVS"
+},
+{
+  "id" : "typ-av-fast-kontakt-cs",
+  "type" : "CodeSystem",
+  "url" : "https://terminologitjansten.inera.se/inera-kodverksforvaltning/kodverk/kv_typ_av_fast_kontakt",
+  "version" : "0.1.0",
+  "name" : "TypAvFastKontaktCS",
+  "oids" : ["1.2.752.129.5.1.69"]
+}]

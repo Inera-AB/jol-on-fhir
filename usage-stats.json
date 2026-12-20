@@ -1,0 +1,103 @@
+{
+  "package": "inera.fhir.jol-on-fhir",
+  "version": "0.1.0",
+  "fhirVersion": "5.0.0",
+  "jurisdiction": "SE",
+  "extensions": [
+    {
+      "url": "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/available-time-period",
+      "title": "Period för tillgänglig tid",
+      "types": [
+        "Period"
+      ]
+    },
+    {
+      "url": "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/contact-point-availability",
+      "title": "Tillgänglighet för kontaktväg",
+      "types": [
+        "Availability",
+        "id",
+        "Extension",
+        "Element",
+        "string",
+        "Extension",
+        "Extension",
+        "code",
+        "boolean",
+        "time",
+        "time",
+        "Element",
+        "string",
+        "Extension",
+        "string",
+        "Period"
+      ]
+    },
+    {
+      "url": "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/contact-via-team",
+      "title": "Kontakt via team",
+      "types": [
+        "Reference"
+      ]
+    }
+  ],
+  "profiles": {
+    "CareTeam": [
+      {
+        "url": "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/inera-care-manager",
+        "title": "Fast kontakt"
+      },
+      {
+        "url": "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/inera-managing-team",
+        "title": "Team"
+      }
+    ]
+  },
+  "usage": {
+    "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice": [
+      "StructureDefinition.snapshot.element.constraint"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice-explanation": [
+      "StructureDefinition.snapshot.element.constraint"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName": [
+      "StructureDefinition.differential.element.binding",
+      "StructureDefinition.snapshot.element.binding"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/elementdefinition-isCommonBinding": [
+      "StructureDefinition.differential.element.binding",
+      "StructureDefinition.snapshot.element.binding"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/elementdefinition-translatable": [
+      "StructureDefinition.snapshot.element"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type": [
+      "StructureDefinition.snapshot.element.type"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics": [
+      "StructureDefinition"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/ig-internal-dependency": [
+      "ImplementationGuide.definition"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-dependency-comment": [
+      "ImplementationGuide.dependsOn"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/resource-information": [
+      "ImplementationGuide.definition.resource"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/snapshot-base-version": [
+      "StructureDefinition.snapshot"
+    ],
+    "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/available-time-period": [
+      "CareTeam.telecom.extension.value[x].availableTime",
+      "Extension.value[x].availableTime"
+    ],
+    "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/contact-point-availability": [
+      "CareTeam.telecom"
+    ],
+    "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/contact-via-team": [
+      "CareTeam.participant"
+    ]
+  }
+}
